@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade Calculator</title>
+    <style>
+        /* All your CSS goes here */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    color: #333;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    width: 450px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+h1 {
+    text-align: center;
+    color: #1a237e;
+    margin-bottom: 25px;
+    font-size: 2em;
+    font-weight: 600;
+}
+
+form label {
+    display: block;
+    margin: 15px 0 5px;
+    font-weight: 500;
+    color: #555;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    box-sizing: border-box;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: #2575fc;
+    box-shadow: 0 0 5px rgba(37, 117, 252, 0.5);
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    border: none;
+    font-size: 1.1em;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+button[type="submit"] {
+    background: #4CAF50;
+    color: white;
+}
+
+button[type="submit"]:hover {
+    background: #45a049;
+    transform: translateY(-2px);
+}
+
+.back-button {
+    background: #f44336;
+    color: white;
+}
+
+.back-button:hover {
+    background: #e53935;
+    transform: translateY(-2px);
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    margin-top: 20px;
+    background: #f9f9f9;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 15px;
+    text-align: center;
+    border: none;
+}
+
+th {
+    background-color: #e3f2fd;
+    color: #1a237e;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+td {
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+p {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin: 20px 0;
+    text-align: center;
+    padding: 10px;
+    border-radius: 8px;
+    color: #1a237e;
+}
+
+#percentage {
+    background-color: #e8f5e9;
+    border: 1px solid #4CAF50;
+    color: #2e7d32;
+}
+
+#grade {
+    background-color: #e3f2fd;
+    border: 1px solid #2196F3;
+    color: #1565c0;
+}
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="inputView">
+            <h1>Enter Marks for 5 Subjects</h1>
+            <form id="marksForm">
+                <label>Maths: <input type="number" name="maths" min="0" max="100" required></label>
+                <label>Science: <input type="number" name="science" min="0" max="100" required></label>
+                <label>English: <input type="number" name="english" min="0" max="100" required></label>
+                <label>History: <input type="number" name="history" min="0" max="100" required></label>
+                <label>Computer: <input type="number" name="computer" min="0" max="100" required></label>
+                <button type="submit">View Grade Sheet</button>
+            </form>
+        </div>
+
+        <div id="gradeSheetView" style="display: none;">
+            <h1>Your Grade Sheet</h1>
+            <table id="gradeTable">
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Marks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+            <p id="percentage"></p>
+            <p id="grade"></p>
+            <button id="goBackButton" class="back-button">Enter New Marks</button>
+        </div>
+    </div>
+
+    <script>
+        // All your JavaScript goes here
+        document.getElementById("marksForm").addEventListener("submit", function (e) {
+            e.preventDefault(); // Prevent the form from submitting the traditional way
+
+            const formData = new FormData(this);
+            const marks = {};
+            formData.forEach((value, key) => {
+                marks[key] = Number(value);
+            });
+
+            // Populate the grade sheet with the marks
+            displayGradeSheet(marks);
+
+            // Hide the input form and show the grade sheet
+            document.getElementById("inputView").style.display = "none";
+            document.getElementById("gradeSheetView").style.display = "block";
+        });
+
+        // Add functionality to the "Go Back" button
+        document.getElementById("goBackButton").addEventListener("click", function() {
+            // Hide the grade sheet and show the input form again
+            document.getElementById("gradeSheetView").style.display = "none";
+            document.getElementById("inputView").style.display = "block";
+            
+            // Optional: Reset the form fields
+            document.getElementById("marksForm").reset();
+        });
+
+        function displayGradeSheet(marks) {
+            const tableBody = document.querySelector("#gradeTable tbody");
+            tableBody.innerHTML = ""; // Clear any previous results
+
+            let total = 0;
+            for (let subject in marks) {
+                let row = document.createElement("tr");
+                row.innerHTML = `<td>${subject.charAt(0).toUpperCase() + subject.slice(1)}</td>
+                                 <td>${marks[subject]}</td>`;
+                tableBody.appendChild(row);
+                total += marks[subject];
+            }
+
+            let percentage = total / Object.keys(marks).length;
+            document.getElementById("percentage").innerText = `Percentage: ${percentage.toFixed(2)}%`;
+
+            let grade = "";
+            if (percentage >= 90) grade = "A+";
+            else if (percentage >= 80) grade = "A";
+            else if (percentage >= 70) grade = "B";
+            else if (percentage >= 60) grade = "C";
+            else if (percentage >= 50) grade = "D";
+            else grade = "F";
+
+            document.getElementById("grade").innerText = `Grade: ${grade}`;
+        }
+    </script>
+
+</body>
+</html>

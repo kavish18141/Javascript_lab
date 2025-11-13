@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Admission Form</title>
+    <!-- 
+      Loading Tailwind CSS for styling.
+    -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Using the 'Nunito' font for a friendly, modern feel */
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Nunito', sans-serif;
+        }
+        
+        /* A simple class to add/remove for showing errors */
+        .field-error {
+            @apply border-red-500 focus:ring-red-500;
+        }
+
+        /* A class for focus event - updated to emerald */
+        .field-focused {
+            @apply ring-2 ring-emerald-500 border-emerald-500;
+        }
+
+        /* Styling for radio button labels to make them look like buttons */
+        .radio-label {
+            @apply block w-full p-3 border border-gray-300 rounded-lg text-center cursor-pointer hover:border-emerald-500;
+        }
+        input[type="radio"]:checked + .radio-label {
+            @apply bg-emerald-600 text-white border-emerald-600;
+        }
+        input[type="radio"] {
+            display: none; /* Hide the actual radio button */
+        }
+    </style>
+</head>
+<!-- 
+  Changed background to a fresh, energetic green gradient
+-->
+<body class="bg-gradient-to-tr from-emerald-100 to-cyan-200 min-h-screen flex items-center justify-center p-4 py-8">
+
+    <!-- 
+      Main application card.
+      - Updated styling for a softer, "glassy" effect.
+    -->
+    <div class="bg-white/90 backdrop-blur-lg p-8 rounded-2xl shadow-xl w-full max-w-3xl border border-white/40">
+        
+        <div class="text-center">
+            <!--  -->
+            <h1 class="text-4xl font-bold text-gray-900">
+                FitLife Gym Registration
+            </h1>
+            <p class="text-gray-700 mt-2 text-lg">
+                Join the movement. Start your fitness journey today.
+            </p>
+        </div>
+
+        <!-- 
+          This is where all our validation messages will appear.
+        -->
+        <div id="messageBox" class="p-4 rounded-lg mt-6 text-center font-medium hidden">
+            <!-- Messages will be injected here by JavaScript -->
+        </div>
+
+        <!-- 
+          The 'novalidate' attribute prevents browser's default validation,
+          so we can use our own JavaScript validation.
+        -->
+        <form id="gymForm" class="mt-8 space-y-6" novalidate>
+
+            <!-- Section: Personal Information -->
+            <fieldset>
+                <legend class="text-xl font-semibold text-gray-800 mb-3">Personal Information</legend>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="fullName" class="block text-sm font-medium text-gray-700">Full Name <span class="text-red-600">*</span></label>
+                        <input type="text" id="fullName" name="fullName" class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700">E-mail <span class="text-red-600">*</span></label>
+                        <input type="email" id="email" name="email" class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="phone" class="block text-sm font-medium text-gray-700">Phone Number <span class="text-red-600">*</span></label>
+                        <input type="tel" id="phone" name="phone" class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:outline-none">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                           <label for="dob" class="block text-sm font-medium text-gray-700">Date of Birth <span class="text-red-600">*</span></label>
+                            <input type="date" id="dob" name="dob" class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:outline-none">
+                        </div>
+                         <div>
+                           <label for="ageOutput" class="block text-sm font-medium text-gray-700">Age</label>
+                            <input type="text" id="ageOutput" name="ageOutput" class="mt-1 w-full p-3 border-gray-300 rounded-lg bg-gray-100 cursor-not-allowed" disabled placeholder="(auto)">
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            
+            <!-- Section: Membership Details -->
+            <fieldset>
+                <legend class="text-xl font-semibold text-gray-800 mb-3">Membership Details</legend>
+                
+                <!-- Radio Buttons for Membership Plan -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Choose Your Plan <span class="text-red-600">*</span></label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <input type="radio" id="planBasic" name="membership" value="basic">
+                            <label for="planBasic" class="radio-label">Basic (Month-to-Month)</label>
+                        </div>
+                         <div>
+                            <input type="radio" id="planPremium" name="membership" value="premium">
+                            <label for="planPremium" class="radio-label">Premium (6 Months)</label>
+                        </div>
+                         <div>
+                            <input type="radio" id="planAnnual" name="membership" value="annual">
+                            <label for="planAnnual" class="radio-label">Annual (Best Value)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dropdown for Fitness Goal -->
+                <div class="mt-4">
+                    <label for="fitnessGoal" class="block text-sm font-medium text-gray-700">Primary Fitness Goal <span class="text-red-600">*</span></label>
+                    <select id="fitnessGoal" name="fitnessGoal" class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:outline-none">
+                        <option value="">Select a goal...</option>
+                        <option value="weight_loss">Weight Loss</option>
+                        <option value="muscle_gain">Muscle Gain</option>
+                        <option value="cardio">Cardio & Endurance</option>
+                        <option value="general_health">General Health & Wellness</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <!-- Checkboxes for Interests -->
+                <div class="mt-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">What are you interested in?</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <div class="flex items-center gap-2 p-2 rounded-lg hover:bg-gray-100">
+                            <input type="checkbox" id="intYoga" name="interest" value="yoga" class="h-4 w-4 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500">
+                            <label for="intYoga" class="text-sm text-gray-700">Yoga Classes</label>
+                        </div>
+                        <div class="flex items-center gap-2 p-2 rounded-lg hover:bg-gray-100">
+                            <input type="checkbox" id="intCrossfit" name="interest" value="crossfit" class="h-4 w-4 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500">
+                            <label for="intCrossfit" class="text-sm text-gray-700">CrossFit</label>
+                        </div>
+                        <div class="flex items-center gap-2 p-2 rounded-lg hover:bg-gray-100">
+                            <input type="checkbox" id="intPool" name="interest" value="pool" class="h-4 w-4 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500">
+                            <label for="intPool" class="text-sm text-gray-700">Swimming Pool</label>
+                        </div>
+                         <div class="flex items-center gap-2 p-2 rounded-lg hover:bg-gray-100">
+                            <input type="checkbox" id="intPt" name="interest" value="pt" class="h-4 w-4 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500">
+                            <label for="intPt" class="text-sm text-gray-700">Personal Training</label>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Section: Emergency & Health -->
+            <fieldset>
+                <legend class="text-xl font-semibold text-gray-800 mb-3">Health & Emergency</legend>
+                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="emergencyName" class="block text-sm font-medium text-gray-700">Emergency Contact Name <span class="text-red-600">*</span></label>
+                        <input type="text" id="emergencyName" name="emergencyName" class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="emergencyPhone" class="block text-sm font-medium text-gray-700">Emergency Contact Phone <span class="text-red-600">*</span></label>
+                        <input type="tel" id="emergencyPhone" name="emergencyPhone" class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:outline-none">
+                    </div>
+                </div>
+                <div class="mt-4">
+                     <label for="medicalNotes" class="block text-sm font-medium text-gray-700">Any medical conditions or notes? (Optional)</label>
+                     <textarea id="medicalNotes" name="medicalNotes" rows="3" class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:outline-none resize-none" placeholder="e.g., Asthma, previous injury..."></textarea>
+                </div>
+            </fieldset>
+
+            <!-- Form Row: Terms -->
+            <div class="flex items-start gap-3">
+                <input type="checkbox" id="waiver" name="waiver" class="h-5 w-5 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500 mt-0.5">
+                <label for="waiver" class="text-sm text-gray-700">I have read and agree to the <a href="#" class="text-emerald-700 hover:underline font-medium">terms of service and liability waiver</a>. <span class="text-red-600">*</span></label>
+            </div>
+
+            <!-- Form Row: Submit Button -->
+            <div>
+                <button type="submit" class="w-full bg-gradient-to-r from-emerald-600 to-cyan-600 text-white text-lg font-bold p-4 rounded-lg shadow-lg hover:from-emerald-700 hover:to-cyan-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105">
+                    Join Now & Get Fit
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // --- JavaScript Logic ---
+        
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // === 1. ACCESS FORM ELEMENTS ===
+            const gymForm = document.getElementById('gymForm');
+            const messageBox = document.getElementById('messageBox');
+            
+            // Get all input fields
+            const fullName = document.getElementById('fullName');
+            const email = document.getElementById('email');
+            const phone = document.getElementById('phone');
+            const dob = document.getElementById('dob');
+            const ageOutput = document.getElementById('ageOutput');
+            const fitnessGoal = document.getElementById('fitnessGoal');
+            const emergencyName = document.getElementById('emergencyName');
+            const emergencyPhone = document.getElementById('emergencyPhone');
+            const waiver = document.getElementById('waiver');
+
+            // === 2. EVENT: 'change' (for live age calculation) ===
+            dob.addEventListener('change', () => {
+                const age = calculateAge(dob.value);
+                if (age !== null && age >= 0) {
+                    ageOutput.value = `${age} years old`;
+                    // Optional: auto-validate age
+                    if (age < 16) {
+                        showMessage('You must be at least 16 years old to join.', 'error');
+                        dob.classList.add('field-error');
+                    } else {
+                        dob.classList.remove('field-error');
+                    }
+                } else {
+                    ageOutput.value = '';
+                }
+            });
+
+            // === 3. EVENTS: 'focus' and 'blur' ===
+            const allInputs = gymForm.querySelectorAll('input, select, textarea');
+            
+            allInputs.forEach(input => {
+                if (input.type === 'radio' || input.type === 'checkbox') return;
+
+                // 'focus' event: When user clicks *into* an input
+                input.addEventListener('focus', () => {
+                    input.classList.add('field-focused');
+                    // Remove error styling when user starts fixing it
+                    input.classList.remove('field-error');
+                });
+                
+                // 'blur' event: When user clicks *out of* an input
+                input.addEventListener('blur', () => {
+                    input.classList.remove('field-focused');
+                });
+            });
+
+            // === 4. EVENT: 'submit' ===
+            gymForm.addEventListener('submit', (event) => {
+                // Prevent the form from submitting
+                event.preventDefault();
+                
+                if (validateForm()) {
+                    showMessage('Welcome to FitLife, ' + fullName.value.split(' ')[0] + '! Your registration is complete.', 'success');
+                    gymForm.reset(); // Clear the form
+                    ageOutput.value = ''; // Clear auto-calc field
+                } else {
+                    // Scroll to the error message so the user sees it
+                    messageBox.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+
+            // === 5. VALIDATION LOGIC ===
+            function validateForm() {
+                resetErrors();
+                let errors = [];
+                
+                // a) Check for empty fields
+                if (fullName.value.trim() === '') {
+                    errors.push('Full Name is required.');
+                    fullName.classList.add('field-error');
+                }
+                if (dob.value === '') {
+                    errors.push('Date of Birth is required.');
+                    dob.classList.add('field-error');
+                }
+                if (emergencyName.value.trim() === '') {
+                    errors.push('Emergency Contact Name is required.');
+                    emergencyName.classList.add('field-error');
+                }
+
+                // b) Check email
+                if (email.value.trim() === '') {
+                    errors.push('E-mail is required.');
+                    email.classList.add('field-error');
+                } else if (!isValidEmail(email.value)) {
+                    errors.push('E-mail format is invalid.');
+                    email.classList.add('field-error');
+                }
+                
+                // c) Check phone
+                if (phone.value.trim() === '') {
+                    errors.push('Phone Number is required.');
+                    phone.classList.add('field-error');
+                } else if (!isValidPhone(phone.value)) {
+                    errors.push('Phone Number format is invalid (e.g., 10 digits).');
+                    phone.classList.add('field-error');
+                }
+                
+                 if (emergencyPhone.value.trim() === '') {
+                    errors.push('Emergency Contact Phone is required.');
+                    emergencyPhone.classList.add('field-error');
+                } else if (!isValidPhone(emergencyPhone.value)) {
+                    errors.push('Emergency Phone format is invalid.');
+                    emergencyPhone.classList.add('field-error');
+                }
+
+                // d) Check age
+                const age = calculateAge(dob.value);
+                if (age !== null && age < 16) {
+                     errors.push('You must be at least 16 years old to join.');
+                     dob.classList.add('field-error');
+                }
+
+                // e) Check radio button (Membership)
+                if (!document.querySelector('input[name="membership"]:checked')) {
+                    errors.push('Please select a membership plan.');
+                    // We can't highlight the radio buttons easily, so we rely on the main message.
+                }
+
+                // f) Check dropdown (Goal)
+                if (fitnessGoal.value === '') {
+                    errors.push('Please select your primary fitness goal.');
+                    fitnessGoal.classList.add('field-error');
+                }
+                
+                // g) Check waiver checkbox
+                if (!waiver.checked) {
+                    errors.push('You must agree to the liability waiver.');
+                    waiver.classList.add('field-error');
+                }
+
+                // --- Display messages ---
+                if (errors.length > 0) {
+                    showMessage(errors.join('<br>'), 'error');
+                    return false; // Validation failed
+                }
+                
+                return true; // Validation passed
+            }
+
+            // === 6. DOM MANIPULATION & HELPER FUNCTIONS ===
+            
+            function showMessage(message, type) {
+                messageBox.innerHTML = message;
+                messageBox.classList.remove('hidden');
+                
+                if (type === 'error') {
+                    messageBox.className = 'p-4 rounded-lg mt-6 text-center font-medium bg-red-100 text-red-800 border border-red-200';
+                } else {
+                    messageBox.className = 'p-4 rounded-lg mt-6 text-center font-medium bg-green-100 text-green-800 border border-green-200';
+                }
+            }
+            
+            function resetErrors() {
+                allInputs.forEach(input => {
+                    input.classList.remove('field-error');
+                });
+                messageBox.classList.add('hidden');
+            }
+
+            function calculateAge(dobString) {
+                if (!dobString) return null;
+                const birthDate = new Date(dobString);
+                const today = new Date();
+                let age = today.getFullYear() - birthDate.getFullYear();
+                const m = today.getMonth() - birthDate.getMonth();
+                if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+                    age--;
+                }
+                return age;
+            }
+
+            function isValidEmail(email) {
+                const regex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+                return regex.test(email);
+            }
+            
+            function isValidPhone(phone) {
+                // Simple validation: 10-15 digits, allowing for + and spaces
+                const regex = /^[+]?[\d\s-]{10,15}$/;
+                return regex.test(phone.trim());
+            }
+        });
+
+    </script>
+</body>
+</html>

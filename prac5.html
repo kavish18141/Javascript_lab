@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dropdown Cart with Discounts & Delete</title>
+  <style>
+    body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f7f9;
+  color: #333;
+  margin: 0;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h2 {
+  color: #2c3e50;
+  font-size: 2.5em;
+  font-weight: 600;
+  margin-bottom: 20px;
+  text-align: center;
+  border-bottom: 3px solid #3498db;
+  padding-bottom: 10px;
+}
+
+#cart {
+  background-color: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+  width: 100%;
+  max-width: 600px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+label {
+  font-weight: 500;
+  color: #555;
+}
+
+select, button {
+  padding: 12px 15px;
+  margin: 5px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 1em;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+select:focus, button:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+button {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  font-weight: 600;
+}
+
+button:hover {
+  background-color: #2980b9;
+  transform: translateY(-2px);
+}
+
+#cartItems {
+  background-color: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 25px;
+}
+
+#cartItems h3 {
+  color: #34495e;
+  font-size: 1.5em;
+  margin-top: 0;
+  margin-bottom: 15px;
+  border-bottom: 1px dashed #ecf0f1;
+  padding-bottom: 10px;
+}
+
+.cart-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #ecf0f1;
+}
+
+.cart-line:last-child {
+  border-bottom: none;
+}
+
+.cart-line span {
+  font-size: 1.1em;
+  color: #555;
+}
+
+.cart-line button {
+  padding: 8px 12px;
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  font-size: 0.9em;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+}
+
+.cart-line button:hover {
+  background-color: #c0392b;
+}
+
+#total {
+  background-color: #eaf6fd;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 600px;
+  text-align: right;
+  line-height: 1.6;
+}
+
+#total strong {
+  font-size: 1.5em;
+  color: #27ae60;
+  display: block;
+  margin-top: 10px;
+}  </style>
+</head>
+<body>
+
+  <h2>Shopping Cart</h2>
+
+  <div id="cart">
+    <label>Item:</label>
+    <select id="itemSelect">
+      <option value="A">Item A - $25</option>
+      <option value="B">Item B - $40</option>
+      <option value="C">Item C - $60</option>
+    </select>
+
+    <label>Quantity:</label>
+    <select id="quantitySelect">
+      <!-- Options from 0 to 10 -->
+      <script>
+        for (let i = 0; i <= 10; i++) {
+          document.write(`<option value="${i}">${i}</option>`);
+        }
+      </script>
+    </select>
+
+    <button onclick="addToCart()">Add to Cart</button>
+  </div>
+
+  <div id="cartItems"></div>
+
+  <button onclick="calculateTotal()">Calculate Total</button>
+
+  <div id="total"></div>
+
+  <script>
+    const prices = {
+      A: 25,
+      B: 40,
+      C: 60
+    };
+
+    const cart = {};
+
+    function addToCart() {
+      const item = document.getElementById('itemSelect').value;
+      const quantity = parseInt(document.getElementById('quantitySelect').value);
+
+      if (quantity === 0) return;
+
+      if (cart[item]) {
+        cart[item] += quantity;
+      } else {
+        cart[item] = quantity;
+      }
+
+      renderCart();
+    }
+
+    function removeFromCart(item) {
+      delete cart[item];
+      renderCart();
+      document.getElementById('total').innerHTML = ""; // Clear total after deletion
+    }
+
+    function renderCart() {
+      const cartItemsDiv = document.getElementById('cartItems');
+      cartItemsDiv.innerHTML = '<h3>Items in Cart:</h3>';
+
+      if (Object.keys(cart).length === 0) {
+        cartItemsDiv.innerHTML += "<p>Your cart is empty.</p>";
+        return;
+      }
+
+      for (const item in cart) {
+        const itemName = `Item ${item}`;
+        const itemPrice = prices[item];
+        const qty = cart[item];
+
+        const line = document.createElement("div");
+        line.className = "cart-line";
+
+        line.innerHTML = `
+          <span>${itemName} - $${itemPrice} × ${qty}</span>
+        `;
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.innerText = "Delete";
+        deleteBtn.onclick = () => removeFromCart(item);
+
+        line.appendChild(deleteBtn);
+        cartItemsDiv.appendChild(line);
+      }
+    }
+
+    function calculateTotal() {
+      let subtotal = 0;
+
+      for (const item in cart) {
+        let qty = cart[item];
+        const price = prices[item];
+
+        // Apply Buy 3 Get 1 Free for Item A
+        if (item === 'A') {
+          const freeItems = Math.floor(qty / 4);
+          qty -= freeItems;
+        }
+
+        subtotal += qty * price;
+      }
+
+      // Apply discount
+      let discount = 0;
+      if (subtotal > 200) {
+        discount = 0.15;
+      } else if (subtotal > 100) {
+        discount = 0.10;
+      }
+
+      const discountAmount = subtotal * discount;
+      const total = subtotal - discountAmount;
+
+      document.getElementById('total').innerHTML = `
+        Subtotal: $${subtotal.toFixed(2)}<br>
+        Discount: ${discount * 100}% ($${discountAmount.toFixed(2)})<br>
+        <strong>Total: $${total.toFixed(2)}</strong>
+      `;
+    }
+  </script>
+
+</body>
+</html>

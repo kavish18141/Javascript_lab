@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Changed the title to reflect the new functionality -->
+    <title>Interactive String Toolkit</title>
+    <!-- 
+      Loading Tailwind CSS for styling.
+    -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Using the 'Poppins' font for a new, stylish look */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+</head>
+<!-- 
+  Changed the background to a nice gradient 
+-->
+<body class="bg-gradient-to-br from-indigo-100 via-purple-100 to-pink-100 min-h-screen flex items-center justify-center p-4">
+
+    <!-- 
+      Main application card.
+      - Increased shadow and roundedness for a softer, more modern "glass" effect.
+      - Added a subtle transparency and border.
+    -->
+    <div class="bg-white/80 backdrop-blur-md p-8 rounded-2xl shadow-xl w-full max-w-lg border border-white/30">
+        <h1 class="text-3xl font-bold text-center text-gray-900">
+            String Toolkit
+        </h1>
+        <p class="text-center text-gray-700 mt-2">
+          to make counting vowels in a paragraph easier.
+        -->
+        <label for="textInput" class="block text-sm font-medium text-gray-700 mt-6">Your Text:</label>
+        <textarea 
+            id="textInput"
+            class="w-full p-3 border border-gray-300 rounded-lg mt-1 h-32 focus:ring-2 focus:ring-indigo-500 focus:outline-none resize-none"
+            placeholder="Type 'hello' or a whole paragraph..."
+        ></textarea>
+
+        <!-- 
+          Container for our action buttons.
+          Using flex-wrap for better responsiveness on small screens.
+        -->
+        <div class="flex flex-col sm:flex-row gap-4 mt-6">
+            <!-- 
+              Button 1: String Reverser
+              - Changed to a new gradient and updated hover/focus states.
+            -->
+            <button
+                id="reverseButton"
+                class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold p-3 rounded-lg shadow-md hover:from-indigo-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105"
+            >
+                Reverse String
+            </button>
+            
+            <!-- 
+              Button 2: Vowel Counter
+              - Changed to a new gradient and updated hover/focus states.
+            -->
+            <button
+                id="vowelButton"
+                class="w-full bg-gradient-to-r from-pink-600 to-orange-500 text-white font-bold p-3 rounded-lg shadow-md hover:from-pink-700 hover:to-orange-600 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105"
+            >
+                Count Vowels
+            </button>
+        </div>
+
+
+        <!-- 
+          This is where we will display the results.
+          I've created two separate output areas.
+        -->
+        <div class="mt-6 space-y-4">
+            <div>
+                <p class="text-lg font-semibold text-center text-gray-700">
+                    Reversed Text:
+                </p>
+                <p 
+                    id="reverseResult" 
+                    class="text-xl font-mono text-center text-indigo-800 bg-indigo-100 p-3 rounded-lg mt-2 min-h-[3rem] border border-indigo-200"
+                >
+                    <!-- Reverse result will appear here -->
+                </p>
+            </div>
+            <div>
+                <p class="text-lg font-semibold text-center text-gray-700">
+                    Vowel Count:
+                </p>
+                <p 
+                    id="vowelResult" 
+                    class="text-xl font-mono text-center text-pink-800 bg-pink-100 p-3 rounded-lg mt-2 min-h-[3rem] border border-pink-200"
+                >
+                    <!-- Vowel count will appear here -->
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- JavaScript Logic ---
+
+        // 1. Find all the HTML elements we need
+        const textInputElement = document.getElementById('textInput');
+        
+        const reverseButtonElement = document.getElementById('reverseButton');
+        const reverseResultElement = document.getElementById('reverseResult');
+        
+        const vowelButtonElement = document.getElementById('vowelButton');
+        const vowelResultElement = document.getElementById('vowelResult');
+
+
+        // 2. The string reverse function
+        function reverseString(str) {
+            const reversed = str.split('').reverse().join('');
+            return reversed;
+        }
+
+        // 3. The vowel count function (added from our guide)
+        function countVowels(paragraph) {
+            let vowelCount = 0;
+            const vowels = ['a', 'e', 'i', 'o', 'u'];
+            const lowerCaseText = paragraph.toLowerCase();
+            
+            for (let char of lowerCaseText) {
+                if (vowels.includes(char)) {
+                    vowelCount++;
+                }
+            }
+            return vowelCount;
+        }
+
+        // 4. Event listener for the REVERSE button
+        reverseButtonElement.addEventListener('click', () => {
+            const originalText = textInputElement.value;
+            const reversedText = reverseString(originalText);
+            reverseResultElement.textContent = reversedText;
+        });
+        
+        // 5. Event listener for the COUNT VOWELS button
+        vowelButtonElement.addEventListener('click', () => {
+            const originalText = textInputElement.value;
+            const count = countVowels(originalText);
+            // Display the result with a bit more context
+            vowelResultElement.textContent = `${count} vowels found`;
+        });
+
+    </script>
+
+</body>
+</html>
+
+

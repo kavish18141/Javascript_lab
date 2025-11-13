@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seminar Schedule Planner</title>
+    <!-- 
+      Loading Tailwind CSS for styling.
+    -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Using the 'Inter' font for a clean, professional look */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen p-8">
+
+    <div class="max-w-4xl mx-auto bg-white p-8 rounded-2xl shadow-lg">
+        <h1 class="text-4xl font-bold text-center text-gray-900 mb-2">Web Dev Workshop</h1>
+        <p class="text-center text-lg text-gray-600 mb-8">Click on any session to see more details.</p>
+
+        <!-- 
+          Schedule Layout
+          Using a 'space-y-6' to create clear separation between days.
+        -->
+        <div class="space-y-8">
+
+            <!-- Day: Monday -->
+            <div>
+                <h2 class="text-2xl font-semibold text-indigo-700 border-b-2 border-indigo-200 pb-2 mb-4">
+                    Monday
+                </h2>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <!-- Time Block -->
+                    <div class="flex-shrink-0 bg-indigo-100 text-indigo-800 p-4 rounded-lg text-center shadow-sm w-full sm:w-48">
+                        <span class="font-bold text-lg">9:00 a.m.</span>
+                        <span class="mx-2">to</span>
+                        <span class="font-bold text-lg">4:00 p.m.</span>
+                    </div>
+                    <!-- Session Block: This is the clickable element -->
+                    <button class="session-btn text-left w-full bg-white p-4 rounded-lg shadow border border-gray-200 hover:bg-gray-50 hover:shadow-md transition-all" 
+                            data-topic="Welcome & Modern HTML/CSS" 
+                            data-details="Intro to semantic HTML5 and modern CSS layouts like Flexbox & Grid."
+                            data-day="Monday"
+                            data-time="9:00 a.m. - 4:00 p.m.">
+                        <h3 class="font-bold text-xl text-gray-800">Welcome & Modern HTML/CSS</h3>
+                        <p class="text-gray-600">Intro to semantic HTML5 and modern CSS layouts like Flexbox & Grid.</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Day: Tuesday -->
+            <div>
+                <h2 class="text-2xl font-semibold text-teal-700 border-b-2 border-teal-200 pb-2 mb-4">
+                    Tuesday
+                </h2>
+                <div class="space-y-4">
+                    <!-- Session 1 -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <div class="flex-shrink-0 bg-teal-100 text-teal-800 p-4 rounded-lg text-center shadow-sm w-full sm:w-48">
+                            <span class="font-bold text-lg">9:00 a.m.</span>
+                            <span class="mx-2">to</span>
+                            <span class="font-bold text-lg">12:00 p.m.</span>
+                        </div>
+                        <button class="session-btn text-left w-full bg-white p-4 rounded-lg shadow border border-gray-200 hover:bg-gray-50 hover:shadow-md transition-all"
+                                data-topic="JavaScript Fundamentals"
+                                data-details="Variables, functions, DOM manipulation, and ES6+ features."
+                                data-day="Tuesday"
+                                data-time="9:00 a.m. - 12:00 p.m.">
+                            <h3 class="font-bold text-xl text-gray-800">JavaScript Fundamentals</h3>
+                            <p class="text-gray-600">Variables, functions, DOM manipulation, and ES6+ features.</p>
+                        </button>
+                    </div>
+                    <!-- Session 2 -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <div class="flex-shrink-0 bg-teal-100 text-teal-800 p-4 rounded-lg text-center shadow-sm w-full sm:w-48">
+                            <span class="font-bold text-lg">1:00 p.m.</span>
+                            <span class="mx-2">to</span>
+                            <span class="font-bold text-lg">4:00 p.m.</span>
+                        </div>
+                        <button class="session-btn text-left w-full bg-white p-4 rounded-lg shadow border border-gray-200 hover:bg-gray-50 hover:shadow-md transition-all"
+                                data-topic="Intro to React"
+                                data-details="Understanding components, state, and props to build interactive UIs."
+                                data-day="Tuesday"
+                                data-time="1:00 p.m. - 4:00 p.m.">
+                            <h3 class="font-bold text-xl text-gray-800">Intro to React</h3>
+                            <p class="text-gray-600">Understanding components, state, and props to build interactive UIs.</p>
+                        </button>
+                    </div>
+                     <!-- Session 3 -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <div class="flex-shrink-0 bg-teal-100 text-teal-800 p-4 rounded-lg text-center shadow-sm w-full sm:w-48">
+                            <span class="font-bold text-lg">4:00 p.m.</span>
+                            <span class="mx-2">to</span>
+                            <span class="font-bold text-lg">5:00 p.m.</span>
+                        </div>
+                        <button class="session-btn text-left w-full bg-white p-4 rounded-lg shadow border border-gray-200 hover:bg-gray-50 hover:shadow-md transition-all"
+                                data-topic="Component Q&A"
+                                data-details="Open discussion and review of React components."
+                                data-day="Tuesday"
+                                data-time="4:00 p.m. - 5:00 p.m.">
+                            <h3 class="font-bold text-xl text-gray-800">Component Q&A</h3>
+                            <p class="text-gray-600">Open discussion and review of React components.</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day: Wednesday -->
+            <div>
+                <h2 class="text-2xl font-semibold text-sky-700 border-b-2 border-sky-200 pb-2 mb-4">
+                    Wednesday
+                </h2>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <div class="flex-shrink-0 bg-sky-100 text-sky-800 p-4 rounded-lg text-center shadow-sm w-full sm:w-48">
+                        <span class="font-bold text-lg">9:00 a.m.</span>
+                        <span class="mx-2">to</span>
+                        <span class="font-bold text-lg">1:00 p.m.</span>
+                    </div>
+                    <button class="session-btn text-left w-full bg-white p-4 rounded-lg shadow border border-gray-200 hover:bg-gray-50 hover:shadow-md transition-all"
+                            data-topic="Build Your First Project"
+                            data-details="Practical session: Build and deploy a small portfolio website."
+                            data-day="Wednesday"
+                            data-time="9:00 a.m. - 1:00 p.m.">
+                        <h3 class="font-bold text-xl text-gray-800">Build Your First Project</h3>
+                        <p class="text-gray-600">Practical session: Build and deploy a small portfolio website.</p>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 
+      MODAL (The "new" Alert Box)
+      - It's hidden by default using the 'hidden' class.
+      - JavaScript will remove this class to show it.
+    -->
+    <div id="sessionModal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 hidden transition-opacity duration-300" aria-modal="true" role="dialog">
+        
+        <!-- Modal Content -->
+        <div id="modalContent" class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-lg transform scale-95 transition-all duration-300">
+            <h2 id="modalTopic" class="text-3xl font-bold text-gray-900 mb-4">
+                <!-- Topic will be injected here -->
+            </h2>
+            
+            <div classs="space-y-2">
+                <p class="text-lg text-gray-700">
+                    <strong>Day:</strong>
+                    <span id="modalDay" class="font-medium text-gray-900"><!-- Day --></span>
+                </p>
+                <p class="text-lg text-gray-700">
+                    <strong>Time:</strong>
+                    <span id="modalTime" class="font-medium text-gray-900"><!-- Time --></span>
+                </p>
+                <p class="text-lg text-gray-700 mt-4">
+                    <strong>Details:</strong>
+                    <span id="modalDetails" class="block font-medium text-gray-900 mt-1"><!-- Details --></span>
+                </p>
+            </div>
+
+            <!-- Close Button -->
+            <button id="closeModalBtn" class="w-full bg-indigo-600 text-white font-bold p-3 rounded-lg mt-8 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-all">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- 1. Get DOM Elements ---
+            const sessionButtons = document.querySelectorAll('.session-btn');
+            const modal = document.getElementById('sessionModal');
+            const modalContent = document.getElementById('modalContent');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            
+            // Get the elements inside the modal to update them
+            const modalTopic = document.getElementById('modalTopic');
+            const modalDay = document.getElementById('modalDay');
+            const modalTime = document.getElementById('modalTime');
+            const modalDetails = document.getElementById('modalDetails');
+
+            // --- 2. Create the CLICK EVENT listener ---
+            sessionButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Get data from the button's 'data-' attributes
+                    const topic = button.dataset.topic;
+                    const day = button.dataset.day;
+                    const time = button.dataset.time;
+                    const details = button.dataset.details;
+                    
+                    // --- 3. Manipulate the DOM (Update Modal Content) ---
+                    modalTopic.textContent = topic;
+                    modalDay.textContent = day;
+                    modalTime.textContent = time;
+                    modalDetails.textContent = details;
+                    
+                    // --- 4. Show the Modal ---
+                    modal.classList.remove('hidden');
+                    // Add a little pop-in animation
+                    requestAnimationFrame(() => {
+                         modalContent.style.transform = 'scale(1)';
+                         modal.style.opacity = '1';
+                    });
+                });
+            });
+
+            // --- 5. Function to Close the Modal ---
+            function hideModal() {
+                 modalContent.style.transform = 'scale(0.95)';
+                 modal.style.opacity = '0';
+                 // Wait for animation to finish before hiding
+                 setTimeout(() => {
+                    modal.classList.add('hidden');
+                 }, 300);
+            }
+
+            // --- 6. Add Click Events to Close ---
+            closeModalBtn.addEventListener('click', hideModal);
+            
+            // Also close if user clicks on the background overlay
+            modal.addEventListener('click', (event) => {
+                // Check if the click was on the background (the modal itself)
+                if (event.target === modal) {
+                    hideModal();
+                }
+            });
+
+        });
+    </script>
+
+</body>
+</html>
+
